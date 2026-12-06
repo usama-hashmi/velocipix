@@ -4,7 +4,7 @@ Tags: webp, avif, image optimization, elementor, core web vitals
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Optimize WordPress image delivery with WebP, AVIF, frontend rendering analysis, and Elementor image intelligence.
@@ -18,67 +18,67 @@ This allows you to identify oversized image delivery, wasted bandwidth, and opti
 Most image optimization plugins focus primarily on generating smaller image files.
 VelociPix expands on this by helping users understand how images are actually delivered on the frontend.
 VelociPix focuses on:
-•	Frontend image delivery efficiency
-•	Oversized image detection
-•	Elementor-specific image analysis
-•	Frontend rendering diagnostics
-•	Modern image format delivery
-•	Actionable optimization insights
+-	Frontend image delivery efficiency
+-	Oversized image detection
+-	Elementor-specific image analysis
+-	Frontend rendering diagnostics
+-	Modern image format delivery
+-	Actionable optimization insights
 Instead of only reducing image file size, VelociPix helps you understand how images impact real-world frontend performance.
 
 == Key Features ==
 
 = Modern Image Optimization =
-•	Automatic WebP generation
-•	Automatic AVIF generation
-•	Adjustable WebP quality settings
-•	Adjustable AVIF quality settings
-•	Original image preservation
+-	Automatic WebP generation
+-	Automatic AVIF generation
+-	Adjustable WebP quality settings
+-	Adjustable AVIF quality settings
+-	Original image preservation
 
 = Frontend Image Delivery Optimization =
-•	Automatic frontend image replacement
-•	Browser-compatible modern image delivery
-•	Frontend delivery controls
-•	Improved real-world image performance
+-	Automatic frontend image replacement
+-	Browser-compatible modern image delivery
+-	Frontend delivery controls
+-	Improved real-world image performance
 
 = Elementor Image Intelligence =
 Analyze Elementor pages to identify oversized image delivery issues.
 Features include:
-•	Oversized image detection
-•	Elementor widget analysis
-•	Selected image size detection
-•	Actual image width comparison
-•	Frontend rendering analysis
-•	Downloaded image size analysis
-•	Overfetch ratio detection
-•	Optimization insights
-•	Suggested optimization recommendations
-•	Quick Elementor editing access
+-	Oversized image detection
+-	Elementor widget analysis
+-	Selected image size detection
+-	Actual image width comparison
+-	Frontend rendering analysis
+-	Downloaded image size analysis
+-	Overfetch ratio detection
+-	Optimization insights
+-	Suggested optimization recommendations
+-	Quick Elementor editing access
 
 = Frontend Rendering Analysis =
 VelociPix analyzes how images are actually delivered in the browser.
 The plugin can detect cases where browsers download significantly larger images than the rendered display size.
 This helps identify:
-•	Responsive image inefficiencies
-•	Oversized frontend image delivery
-•	Excessive image payloads
-•	Real-world image overfetching
+-	Responsive image inefficiencies
+-	Oversized frontend image delivery
+-	Excessive image payloads
+-	Real-world image overfetching
 
 = Bulk Optimization =
-•	Bulk optimize existing media library images
-•	Progress tracking
-•	Optimization processing feedback
-•	Existing image conversion support
+-	Bulk optimize existing media library images
+-	Progress tracking
+-	Optimization processing feedback
+-	Existing image conversion support
 
 = Media Library Integration =
 View optimization data directly inside the WordPress Media Library.
 Includes:
-•	Optimization status
-•	File size visibility
-•	Savings percentage visibility
-•	WebP conversion visibility
-•	AVIF conversion visibility
-•	Frontend analysis visibility
+-	Optimization status
+-	File size visibility
+-	Savings percentage visibility
+-	WebP conversion visibility
+-	AVIF conversion visibility
+-	Frontend analysis visibility
 
 == Installation ==
 
@@ -124,6 +124,19 @@ Yes. The plugin includes bulk optimization support for existing media library im
 5. Settings dashboard with image optimization, frontend delivery, and intelligence controls.
 
 == Changelog ==
+
+= 1.1.3 =
+* Secured frontend image analysis with authenticated AJAX requests and capability, nonce, and payload validation.
+* Added database-backed frontend analysis storage with automatic record expiry and cleanup.
+* Improved frontend analysis performance with batching, concurrency control, lazy-loaded image handling, and duplicate detection.
+* Added Elementor frontend image analysis integration.
+
+= 1.1.2 =
+* Fixed frontend image analysis and card detection.
+* Improved attachment validation.
+* Removed the activation file BOM.
+* Updated WordPress compatibility metadata.
+* Removed debug logging.
 
 = 1.1.1 =
 

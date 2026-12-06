@@ -6,7 +6,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class VelociPix_Media_Library {
 
-    public function __construct() {
+    private $frontend_storage;
+
+    public function __construct(
+        VelociPix_Frontend_Storage $frontend_storage
+    ) {
+
+        $this->frontend_storage = $frontend_storage;
 
         add_filter(
             'manage_upload_columns',
@@ -150,28 +156,11 @@ class VelociPix_Media_Library {
             echo '<span style=\"color:red;\"><strong>Not Optimized</strong></span>';
         }
 
-        $frontend_analysis =
-            get_transient(
-                'velocipix_frontend_analysis'
-            );
-
-        $frontend_matches = [];
-
-        if ( is_array( $frontend_analysis ) ) {
-
-            foreach ( $frontend_analysis as $key => $analysis ) {
-
-                $parts = explode( ':', $key );
-
-                if (
-                    count( $parts ) === 2
-                    && intval( $parts[1] ) === $attachment_id
-                ) {
-
-                    $frontend_matches[] = $analysis;
-                }
-            }
-        }
+        $frontend_matches =
+            $this->frontend_storage
+                ->get_frontend_analysis_for_attachment(
+                    $attachment_id
+                );
 
         echo '<div style="
             margin-top:8px;
