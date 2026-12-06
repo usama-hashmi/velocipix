@@ -127,6 +127,25 @@ class VelociPix_Admin {
         );
 
         add_settings_field(
+            'enable_frontend_analysis',
+
+            __( 'Enable Frontend Analysis', 'velocipix' ),
+
+            [ $this, 'render_checkbox_field' ],
+
+            'velocipix',
+
+            'velocipix_intelligence_section',
+
+            [
+                'label_for' =>
+                    'enable_frontend_analysis',
+                'description' =>
+                    __( 'Collect real browser image-size data in small batches. Keep this disabled unless you need frontend analysis reporting.', 'velocipix' ),
+            ]
+        );
+
+        add_settings_field(
             'enable_debug_mode',
 
             __( 'Enable Debug Mode', 'velocipix' ),
@@ -186,6 +205,12 @@ class VelociPix_Admin {
 
             'enable_debug_mode' => ! empty(
                 $input['enable_debug_mode']
+            )
+                ? 1
+                : 0,
+
+            'enable_frontend_analysis' => ! empty(
+                $input['enable_frontend_analysis']
             )
                 ? 1
                 : 0,
@@ -377,7 +402,7 @@ class VelociPix_Admin {
 
                             echo '<p class="description">';
                                 esc_html_e(
-                                    'Enable browser console logs while testing image delivery and rendering analysis.',
+                                    'Optionally collect frontend image rendering data and enable browser console logs while testing.',
                                     'velocipix'
                                 );
                             echo '</p>';
@@ -644,15 +669,15 @@ class VelociPix_Admin {
         <input
             type="checkbox"
             value="1"
-            name="velocipix_settings[enable_debug_mode]"
-            <?php checked(
-                1,
-                get_option(
-                    $this->option_name
-                )['enable_debug_mode']
-                ?? 0
-            ); ?>
+            name="<?php echo esc_attr( $this->option_name ); ?>[<?php echo esc_attr( $field_name ); ?>]"
+            <?php checked( $value ); ?>
         >
+
+        <?php if ( ! empty( $args['description'] ) ) : ?>
+            <p class="description">
+                <?php echo esc_html( $args['description'] ); ?>
+            </p>
+        <?php endif; ?>
 
         <?php
     }
@@ -1263,16 +1288,18 @@ class VelociPix_Admin {
 
                             } else {
 
-                                echo ucfirst(
-                                    str_replace(
-                                        '_',
-                                        ' ',
-                                        $image_size
-                                    )
-                                ) .
-                                ' (' .
-                                intval( $image['recommended_width'] ) .
-                                ' px)';
+                                echo esc_html(
+                                    ucfirst(
+                                        str_replace(
+                                            '_',
+                                            ' ',
+                                            $image_size
+                                        )
+                                    ) .
+                                    ' (' .
+                                    intval( $image['recommended_width'] ) .
+                                    ' px)'
+                                );
                             }
                         }
                     }

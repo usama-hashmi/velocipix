@@ -6,6 +6,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class VelociPix_Elementor_Analyzer {
 
+    private $frontend_storage;
+
+    public function __construct(
+        VelociPix_Frontend_Storage $frontend_storage
+    ) {
+
+        $this->frontend_storage = $frontend_storage;
+    }
+
 	public function get_elementor_image_ids( $post_id ) {
 
 		$elementor_data = get_post_meta(
@@ -133,6 +142,21 @@ class VelociPix_Elementor_Analyzer {
                 }
             }
 
+            foreach (
+                [
+                    'background_image',
+                    'background_image_tablet',
+                    'background_image_mobile',
+                    'background_overlay_image',
+                    'background_overlay_image_tablet',
+                    'background_overlay_image_mobile',
+                ] as $setting_key
+            ) {
+                if ( ! empty( $element['settings'][ $setting_key ]['id'] ) ) {
+                    $image_ids[] = (int) $element['settings'][ $setting_key ]['id'];
+                }
+            }
+
 			// Nested elements
 			if ( ! empty( $element['elements'] ) ) {
 
@@ -147,6 +171,15 @@ class VelociPix_Elementor_Analyzer {
     public function get_background_attachment_map( $post_id ) {
 
         $map = [];
+
+        if (
+            ! did_action( 'elementor/loaded' )
+            || ! class_exists( '\\Elementor\\Plugin' )
+            || empty( \Elementor\Plugin::$instance )
+            || empty( \Elementor\Plugin::$instance->documents )
+        ) {
+            return $map;
+        }
 
         $document = \Elementor\Plugin::$instance
             ->documents
@@ -663,26 +696,12 @@ class VelociPix_Elementor_Analyzer {
                     continue;
                 }
 
-                $frontend_analysis =
-                    get_transient(
-                        'velocipix_frontend_analysis'
-                    );
-
-                $key =
-
-                    $post_id
-
-                    . ':'
-
-                    . $image_id;
-
                 $frontend_data =
-
-                    $frontend_analysis[
-                        $key
-                    ]
-
-                    ?? [];
+                    $this->frontend_storage
+                        ->get_frontend_analysis(
+                            $post_id,
+                            $image_id
+                        );
 
                 /*
                 |--------------------------------------------------------------------------
